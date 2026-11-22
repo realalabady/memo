@@ -8,7 +8,8 @@ import type { Locale } from "./config";
 const en = {
   meta: {
     title: "memo — buy now, pay in four",
-    description: "A curated marketplace of independent stores. Every purchase splits into four with Tabby or Tamara.",
+    description:
+      "A curated marketplace of independent stores. Every purchase splits into four with Tabby or Tamara.",
   },
   common: {
     currency: "SAR",
@@ -91,7 +92,7 @@ const en = {
     l1: "Buy what",
     l2: "you love.",
     l3: "Pay in four.",
-    body: "Independent stores from across the Kingdom, one bag, one checkout. Split anything into four interest-free payments — even when the store doesn't offer it.",
+    body: "Independent stores from across the Kingdom, one bag, one checkout. Split anything into four interest-free payments ",
     cta: "Start shopping",
     openStore: "Open a store →",
   },
@@ -99,7 +100,8 @@ const en = {
     categoriesEyebrow: "Categories",
     categoriesTitle: "Every aisle,",
     categoriesEm: "no noise.",
-    categoriesIntro: "Every store is hand-approved. Every product splits into four.",
+    categoriesIntro:
+      "Every store is hand-approved. Every product splits into four.",
     landed: "Just",
     landedEm: "landed",
     viewAll: "View all",
@@ -109,9 +111,18 @@ const en = {
     howBody:
       "Stores on memo don't need their own Tabby or Tamara contract. memo runs one checkout for all of them, so you can split any purchase into four interest-free payments.",
     steps: [
-      { t: "Fill your bag", d: "Mix products from as many stores as you like." },
-      { t: "Pick Tabby or Tamara", d: "Approval takes seconds. No card fees, no interest." },
-      { t: "Pay 25% today", d: "Your order ships right away, straight from the store." },
+      {
+        t: "Fill your bag",
+        d: "Mix products from as many stores as you like.",
+      },
+      {
+        t: "Pick Tabby or Tamara",
+        d: "Approval takes seconds. No card fees, no interest.",
+      },
+      {
+        t: "Pay 25% today",
+        d: "Your order ships right away, straight from the store.",
+      },
       { t: "The rest, monthly", d: "Three more payments, reminders included." },
     ],
     storesTitle: "The",
@@ -130,7 +141,8 @@ const en = {
     shopMeta: "Shop",
     shopTitle: "The whole",
     shopEm: "shelf.",
-    shopIntro: "Everything from every store on memo — and every item splits into four with Tabby or Tamara.",
+    shopIntro:
+      "Everything from every store on memo — and every item splits into four with Tabby or Tamara.",
     emptyTitle: "Nothing on the shelf yet.",
     emptyBody: "Check back soon — new stores join every week.",
   },
@@ -160,7 +172,8 @@ const en = {
     title: "Your bag",
     close: "Close bag",
     emptyTitle: "Nothing here yet.",
-    emptyBody: "Everything you add can be split into four with Tabby or Tamara.",
+    emptyBody:
+      "Everything you add can be split into four with Tabby or Tamara.",
     decrease: "Decrease",
     increase: "Increase",
     total: "Total",
@@ -178,7 +191,8 @@ const en = {
     titleEm: "yours.",
     empty: "Your bag is empty.",
     browse: "Browse the shelf",
-    signInPrompt: "Sign in so we can keep your order and installment status in one place.",
+    signInPrompt:
+      "Sign in so we can keep your order and installment status in one place.",
     delivery: "Delivery",
     firstName: "First name",
     lastName: "Last name",
@@ -192,7 +206,8 @@ const en = {
     street: "Street address",
     streetPlaceholder: "Street, district, building",
     payment: "Payment",
-    paymentNote: "Every store on memo supports both — the payment runs through memo.",
+    paymentNote:
+      "Every store on memo supports both — the payment runs through memo.",
     tabbyTitle: "Pay in 4 with Tabby",
     tabbyBody: "4 interest-free payments. Pay 25% today.",
     tamaraTitle: "Split in 4 with Tamara",
@@ -218,10 +233,12 @@ const en = {
     confirming: "Confirming payment…",
     cancelled: "Payment cancelled.",
     notCompleted: "Payment not completed.",
-    confirmedBody: "Order {id} is confirmed. The stores have your order and your first installment is done.",
+    confirmedBody:
+      "Order {id} is confirmed. The stores have your order and your first installment is done.",
     waitingBody:
       "We're waiting for the payment provider to confirm. This usually takes a few seconds — you can safely leave this page; your order status will update in your account.",
-    failedBody: "Nothing was charged. Your bag is still saved — you can try again or pick the other provider.",
+    failedBody:
+      "Nothing was charged. Your bag is still saved — you can try again or pick the other provider.",
     viewOrders: "View my orders",
     backToCheckout: "Back to checkout",
     keepShopping: "Keep shopping",
@@ -262,7 +279,8 @@ const en = {
     backToOrders: "Back to my orders",
     orderNotFound: "Order not found.",
     verifyTitle: "Verify your email to check out",
-    verifyBody: "We sent a link to {email}. Open it, then press “I've verified”.",
+    verifyBody:
+      "We sent a link to {email}. Open it, then press “I've verified”.",
     resend: "Resend email",
     verified: "I've verified",
     verifySent: "Verification email sent",
@@ -274,10 +292,22 @@ const en = {
     titleEm: "pay-in-4 ready.",
     body: "You don't need your own Tabby or Tamara contract. Customers pay through memo, and we transfer your share to your IBAN.",
     steps: [
-      { t: "List products", d: "Upload photos, set prices and stock from your hub." },
-      { t: "We take the payment", d: "Tabby & Tamara run on memo's account for every order." },
-      { t: "See every riyal", d: "Live ledger of each sale, commission and payout." },
-      { t: "Get paid out", d: "Bank transfers to your IBAN, with a reference for each one." },
+      {
+        t: "List products",
+        d: "Upload photos, set prices and stock from your hub.",
+      },
+      {
+        t: "We take the payment",
+        d: "Tabby & Tamara run on memo's account for every order.",
+      },
+      {
+        t: "See every riyal",
+        d: "Live ledger of each sale, commission and payout.",
+      },
+      {
+        t: "Get paid out",
+        d: "Bank transfers to your IBAN, with a reference for each one.",
+      },
     ],
     live: "Your store is live.",
     openHub: "Open merchant hub",
@@ -303,7 +333,8 @@ const en = {
     sent: "Application sent — we'll review it shortly",
     crNumber: "Commercial registration no. (10 digits)",
     crHint: "10 digits starting with 7",
-    businessType: "Do you have a commercial registration or a freelance document?",
+    businessType:
+      "Do you have a commercial registration or a freelance document?",
     businessCr: "Commercial registration",
     businessFreelance: "Freelance document",
     businessNone: "Neither",
@@ -315,14 +346,16 @@ const en = {
     rejected: "Your application wasn't approved.",
     rejectedReason: "Reason: {reason}",
     reapply: "Update your details and apply again.",
-    verifyFirst: "Verify your email address first — check your inbox for the link.",
+    verifyFirst:
+      "Verify your email address first — check your inbox for the link.",
   },
   auth: {
     welcome: "Welcome",
     welcomeEm: "back.",
     join: "Join",
     joinEm: "memo.",
-    demoNote: "Demo mode — pick a role to explore the dashboards with sample data.",
+    demoNote:
+      "Demo mode — pick a role to explore the dashboards with sample data.",
     enterAdmin: "Enter as Admin",
     adminSub: "Ledger, payouts, merchants",
     enterMerchant: "Enter as Merchant",
@@ -343,7 +376,8 @@ const en = {
     enterEmailFirst: "Enter your email first",
     errBadCredentials: "Email or password is incorrect.",
     errInvalidEmail: "Enter a valid email address",
-    errEmailInUse: "An account with this email already exists — sign in instead.",
+    errEmailInUse:
+      "An account with this email already exists — sign in instead.",
     errWeakPassword: "Choose a stronger password (at least 8 characters).",
     errDisabled: "This account has been disabled. Contact support.",
     errTooMany: "Too many attempts. Wait a few minutes or reset your password.",
@@ -452,7 +486,7 @@ const en = {
     productsCount: "{n} products",
     shelfTitle: "Your",
     shelfEm: "shelf",
-    confirmDelete: "Delete \"{title}\"? It will be hidden from your store.",
+    confirmDelete: 'Delete "{title}"? It will be hidden from your store.',
     productDeleted: "Product deleted",
     newProductEyebrow: "Products",
     newProductTitle: "New",
@@ -561,7 +595,7 @@ const en = {
     categoryUpdated: "Category updated",
     categoryAdded: "Category added",
     categoryDeleted: "Category deleted",
-    categoryExists: "\"{name}\" already exists",
+    categoryExists: '"{name}" already exists',
     confirmDeleteCategory: "Delete {name}? This can't be undone.",
     storesCount: "{n} stores · {p} pending",
     storesTitle: "The",
@@ -587,7 +621,8 @@ const en = {
     amountFor: "Amount for {n} orders",
     reference: "Bank transfer reference",
     markTransferred: "Mark as transferred",
-    transferNote: "Send the bank transfer first, then record it here. The orders are locked to this payout.",
+    transferNote:
+      "Send the bank transfer first, then record it here. The orders are locked to this payout.",
     demoPayouts: "Demo mode — connect Firebase to record payouts",
     selectOrders: "Select orders and enter the bank transfer reference",
     payoutFailed: "Could not record payout",
@@ -602,7 +637,8 @@ const en = {
     passFee: "Deduct the Tabby/Tamara fee from the merchant's payout",
     saveSettings: "Save settings",
     settingsSaved: "Settings saved — applies to new orders",
-    settingsNote: "Rates are snapshotted on each order, so changes never rewrite past payouts. Per-store overrides live under Merchants.",
+    settingsNote:
+      "Rates are snapshotted on each order, so changes never rewrite past payouts. Per-store overrides live under Merchants.",
     examplePanel: "On a SAR 1,000 Tabby sale",
     customerPays: "Customer pays (to your Tabby account)",
     yourCommission: "Your commission ({n}%)",
@@ -621,13 +657,15 @@ const en = {
     toMerchants: "To merchants",
     vatPanel: "VAT, invoices & payouts",
     vatRatePct: "VAT rate %",
-    vatOnCommission: "Add VAT on top of the commission (deducted from the merchant's payout)",
+    vatOnCommission:
+      "Add VAT on top of the commission (deducted from the merchant's payout)",
     sellerName: "Legal name on invoices",
     vatNumber: "VAT registration number (15 digits)",
     payoutHoldDays: "Days to hold a payout after delivery",
     commissionVatLine: "VAT on commission ({n}%)",
     refund: "Refund",
-    refundPrompt: "Refund {amount} to the customer for {store}? Enter a reason:",
+    refundPrompt:
+      "Refund {amount} to the customer for {store}? Enter a reason:",
     refundDone: "Refunded {amount}",
     hold: "Hold",
     release: "Release",
@@ -689,11 +727,14 @@ const en = {
     l3: "Headline, line 3 (accent)",
     body: "Intro",
     heroProducts: "Hero products",
-    heroProductsHint: "Up to 3. Empty = one product from each of the first categories.",
+    heroProductsHint:
+      "Up to 3. Empty = one product from each of the first categories.",
     featuredCategories: "Categories on the home page",
-    featuredCategoriesHint: "Tick the ones to show, in their sort order. None ticked = all.",
+    featuredCategoriesHint:
+      "Tick the ones to show, in their sort order. None ticked = all.",
     featuredProducts: "Just landed",
-    featuredProductsHint: "Up to 12, in this order. Empty = the newest products.",
+    featuredProductsHint:
+      "Up to 12, in this order. Empty = the newest products.",
     banner: "Promo banner",
     bannerOn: "Show the banner",
     bannerImage: "Upload banner image",
@@ -765,7 +806,8 @@ const en = {
     disabled: "Disabled",
     confirmMakeAdmin: "Give {name} full admin access?",
     confirmRemoveAdmin: "Remove admin access from {name}?",
-    confirmDisable: "Disable {name}? They are signed out and can't sign in again.",
+    confirmDisable:
+      "Disable {name}? They are signed out and can't sign in again.",
     updated: "Account updated",
     name: "Name",
     role: "Role",
@@ -797,24 +839,31 @@ const en = {
     titleAr: "Title · Arabic",
     bodyEn: "Text · English",
     bodyAr: "Text · Arabic",
-    formatHint: "Formatting: start a line with ## for a heading, - for a bullet. Leave a blank line between paragraphs.",
+    formatHint:
+      "Formatting: start a line with ## for a heading, - for a bullet. Leave a blank line between paragraphs.",
     save: "Publish page",
     saved: "Page published",
     reset: "Restore built-in text",
-    confirmReset: "Replace this page with the built-in text? Your edits are lost.",
+    confirmReset:
+      "Replace this page with the built-in text? Your edits are lost.",
     preview: "Preview",
     view: "View page",
     builtIn: "Built-in text, not edited yet",
-    lawyerNote: "These pages are legal texts: have a lawyer review them before launch.",
+    lawyerNote:
+      "These pages are legal texts: have a lawyer review them before launch.",
   },
   payments: {
     eyebrow: "Tabby & Tamara",
     title: "Payment",
     titleEm: "providers",
-    intro: "Keys are stored on the server only and are never shown again in full. To replace one, type the new value; leave a field empty to keep it.",
-    securityNote: "Whoever can change these keys decides where shoppers' money goes. Saving needs a sign-in from the last 10 minutes, and every change is in the audit log.",
-    simulatorNote: "Without keys, development uses the built-in payment simulator. In production a provider without keys can't be chosen at checkout.",
-    getKeys: "Find them in the Tabby merchant dashboard (Developers) and the Tamara partner portal (Integration).",
+    intro:
+      "Keys are stored on the server only and are never shown again in full. To replace one, type the new value; leave a field empty to keep it.",
+    securityNote:
+      "Whoever can change these keys decides where shoppers' money goes. Saving needs a sign-in from the last 10 minutes, and every change is in the audit log.",
+    simulatorNote:
+      "Without keys, development uses the built-in payment simulator. In production a provider without keys can't be chosen at checkout.",
+    getKeys:
+      "Find them in the Tabby merchant dashboard (Developers) and the Tamara partner portal (Integration).",
     live: "Live",
     test: "Test mode",
     missing: "Not set up",
@@ -844,8 +893,10 @@ const en = {
     webhookOk: "Webhook registered",
     webhookMissing: "Webhook not registered yet",
     webhookSecretHint: "Created for you when you register the webhook.",
-    tamaraWebhookNote: "Tamara receives this address with every checkout. Paste the notification token from the Tamara portal so its webhooks are accepted.",
-    httpsNote: "Webhooks need the site's public https address; a local address can't receive them.",
+    tamaraWebhookNote:
+      "Tamara receives this address with every checkout. Paste the notification token from the Tamara portal so its webhooks are accepted.",
+    httpsNote:
+      "Webhooks need the site's public https address; a local address can't receive them.",
     signInAgain: "Sign in again",
   },
   payoutState: {
@@ -944,12 +995,30 @@ const en = {
     title: "Merchant terms",
     updated: "Last updated: November 2026",
     clauses: [
-      { h: "Who can sell", p: "Stores must be legally registered in Saudi Arabia and provide a valid commercial registration number. memo reviews every application and may decline or suspend a store." },
-      { h: "Your listings", p: "You are responsible for accurate product details, prices (VAT included), stock and photos, and for selling only goods you are allowed to sell." },
-      { h: "Payments and commission", p: "Customers pay through memo's Tabby and Tamara accounts. memo deducts its commission, and where agreed the provider fee, from each sale. The rates shown in your dashboard at the time of the order apply." },
-      { h: "Payouts", p: "Your share is transferred to the bank account in your dashboard after an order is delivered and the holding period has passed." },
-      { h: "Delivery, refunds and returns", p: "You ship orders promptly and provide tracking where available. When an order is refunded, your share for it is cancelled or deducted from your next payout." },
-      { h: "Suspension", p: "memo may suspend a store that breaks these terms, the law, or Tabby and Tamara's rules. Money owed for valid delivered orders is still paid." },
+      {
+        h: "Who can sell",
+        p: "Stores must be legally registered in Saudi Arabia and provide a valid commercial registration number. memo reviews every application and may decline or suspend a store.",
+      },
+      {
+        h: "Your listings",
+        p: "You are responsible for accurate product details, prices (VAT included), stock and photos, and for selling only goods you are allowed to sell.",
+      },
+      {
+        h: "Payments and commission",
+        p: "Customers pay through memo's Tabby and Tamara accounts. memo deducts its commission, and where agreed the provider fee, from each sale. The rates shown in your dashboard at the time of the order apply.",
+      },
+      {
+        h: "Payouts",
+        p: "Your share is transferred to the bank account in your dashboard after an order is delivered and the holding period has passed.",
+      },
+      {
+        h: "Delivery, refunds and returns",
+        p: "You ship orders promptly and provide tracking where available. When an order is refunded, your share for it is cancelled or deducted from your next payout.",
+      },
+      {
+        h: "Suspension",
+        p: "memo may suspend a store that breaks these terms, the law, or Tabby and Tamara's rules. Money owed for valid delivered orders is still paid.",
+      },
     ],
   },
 };
@@ -959,7 +1028,8 @@ export type Dictionary = typeof en;
 const ar: Dictionary = {
   meta: {
     title: "ميمو — اشترِ الآن وقسّطها على أربع",
-    description: "سوق مختار من المتاجر المستقلة. كل عملية شراء تُقسَّم على أربع دفعات مع تابي أو تمارا.",
+    description:
+      "سوق مختار من المتاجر المستقلة. كل عملية شراء تُقسَّم على أربع دفعات مع تابي أو تمارا.",
   },
   common: {
     currency: "ر.س",
@@ -1061,7 +1131,10 @@ const ar: Dictionary = {
       "المتاجر على ميمو لا تحتاج عقدًا خاصًا مع تابي أو تمارا. ميمو يدير صفحة دفع واحدة لجميعها، لتقسّط أي عملية شراء على أربع دفعات بدون فوائد.",
     steps: [
       { t: "املأ حقيبتك", d: "اجمع منتجات من أي عدد من المتاجر." },
-      { t: "اختر تابي أو تمارا", d: "الموافقة في ثوانٍ. بلا رسوم بطاقة ولا فوائد." },
+      {
+        t: "اختر تابي أو تمارا",
+        d: "الموافقة في ثوانٍ. بلا رسوم بطاقة ولا فوائد.",
+      },
       { t: "ادفع 25% اليوم", d: "يُشحن طلبك فورًا مباشرة من المتجر." },
       { t: "والباقي شهريًا", d: "ثلاث دفعات أخرى مع تذكيرات." },
     ],
@@ -1081,7 +1154,8 @@ const ar: Dictionary = {
     shopMeta: "تسوّق",
     shopTitle: "الرفّ",
     shopEm: "كاملًا.",
-    shopIntro: "كل منتجات كل المتاجر على ميمو — وكل قطعة تُقسَّط على أربع مع تابي أو تمارا.",
+    shopIntro:
+      "كل منتجات كل المتاجر على ميمو — وكل قطعة تُقسَّط على أربع مع تابي أو تمارا.",
     emptyTitle: "الرف فارغ حتى الآن.",
     emptyBody: "عُد قريبًا — تنضم متاجر جديدة كل أسبوع.",
   },
@@ -1169,9 +1243,12 @@ const ar: Dictionary = {
     confirming: "جارٍ تأكيد الدفع…",
     cancelled: "تم إلغاء الدفع.",
     notCompleted: "لم يكتمل الدفع.",
-    confirmedBody: "تم تأكيد الطلب {id}. وصل طلبك إلى المتاجر وتم سداد دفعتك الأولى.",
-    waitingBody: "ننتظر تأكيد مزوّد الدفع. يستغرق ذلك عادةً بضع ثوانٍ — يمكنك مغادرة الصفحة بأمان، وستتحدّث حالة طلبك في حسابك.",
-    failedBody: "لم يتم خصم أي مبلغ. حقيبتك ما زالت محفوظة — يمكنك المحاولة مرة أخرى أو اختيار المزوّد الآخر.",
+    confirmedBody:
+      "تم تأكيد الطلب {id}. وصل طلبك إلى المتاجر وتم سداد دفعتك الأولى.",
+    waitingBody:
+      "ننتظر تأكيد مزوّد الدفع. يستغرق ذلك عادةً بضع ثوانٍ — يمكنك مغادرة الصفحة بأمان، وستتحدّث حالة طلبك في حسابك.",
+    failedBody:
+      "لم يتم خصم أي مبلغ. حقيبتك ما زالت محفوظة — يمكنك المحاولة مرة أخرى أو اختيار المزوّد الآخر.",
     viewOrders: "عرض طلباتي",
     backToCheckout: "العودة إلى الدفع",
     keepShopping: "متابعة التسوّق",
@@ -1402,7 +1479,7 @@ const ar: Dictionary = {
     productsCount: "{n} منتجات",
     shelfTitle: "رفّ",
     shelfEm: "متجرك",
-    confirmDelete: "حذف \"{title}\"؟ سيتم إخفاؤه من متجرك.",
+    confirmDelete: 'حذف "{title}"؟ سيتم إخفاؤه من متجرك.',
     productDeleted: "تم حذف المنتج",
     newProductEyebrow: "المنتجات",
     newProductTitle: "منتج",
@@ -1465,7 +1542,8 @@ const ar: Dictionary = {
       removeImage: "إزالة الصورة",
       uploading: "جارٍ الرفع…",
       add: "إضافة",
-      photoHint: "JPG أو PNG أو WebP، أقل من 5 ميجابايت. الصورة الأولى هي الغلاف.",
+      photoHint:
+        "JPG أو PNG أو WebP، أقل من 5 ميجابايت. الصورة الأولى هي الغلاف.",
       needPhoto: "أضف صورة واحدة على الأقل",
       save: "حفظ التغييرات",
       publish: "نشر المنتج",
@@ -1511,7 +1589,7 @@ const ar: Dictionary = {
     categoryUpdated: "تم تحديث القسم",
     categoryAdded: "تمت إضافة القسم",
     categoryDeleted: "تم حذف القسم",
-    categoryExists: "القسم \"{name}\" موجود بالفعل",
+    categoryExists: 'القسم "{name}" موجود بالفعل',
     confirmDeleteCategory: "حذف {name}؟ لا يمكن التراجع عن ذلك.",
     storesCount: "{n} متاجر · {p} قيد المراجعة",
     storesTitle: "",
@@ -1537,7 +1615,8 @@ const ar: Dictionary = {
     amountFor: "المبلغ عن {n} طلبات",
     reference: "مرجع التحويل البنكي",
     markTransferred: "تأكيد التحويل",
-    transferNote: "أرسل التحويل البنكي أولًا ثم سجّله هنا. تُربط الطلبات بهذا التحويل.",
+    transferNote:
+      "أرسل التحويل البنكي أولًا ثم سجّله هنا. تُربط الطلبات بهذا التحويل.",
     demoPayouts: "وضع تجريبي — اربط Firebase لتسجيل التحويلات",
     selectOrders: "اختر الطلبات وأدخل مرجع التحويل البنكي",
     payoutFailed: "تعذّر تسجيل التحويل",
@@ -1552,7 +1631,8 @@ const ar: Dictionary = {
     passFee: "خصم رسوم تابي/تمارا من مستحقات التاجر",
     saveSettings: "حفظ الإعدادات",
     settingsSaved: "تم حفظ الإعدادات — تُطبّق على الطلبات الجديدة",
-    settingsNote: "تُثبَّت النسب في كل طلب، فلا تغيّر التعديلات المستحقات السابقة. النسب الخاصة بكل متجر في صفحة التجّار.",
+    settingsNote:
+      "تُثبَّت النسب في كل طلب، فلا تغيّر التعديلات المستحقات السابقة. النسب الخاصة بكل متجر في صفحة التجّار.",
     examplePanel: "على عملية بيع بقيمة 1,000 ر.س عبر تابي",
     customerPays: "يدفع العميل (إلى حسابك في تابي)",
     yourCommission: "عمولتك ({n}%)",
@@ -1639,9 +1719,11 @@ const ar: Dictionary = {
     l3: "العنوان، السطر 3 (مميّز)",
     body: "المقدمة",
     heroProducts: "منتجات الواجهة",
-    heroProductsHint: "حتى 3. إن تُركت فارغة: منتج من كل قسم من الأقسام الأولى.",
+    heroProductsHint:
+      "حتى 3. إن تُركت فارغة: منتج من كل قسم من الأقسام الأولى.",
     featuredCategories: "الأقسام في الصفحة الرئيسية",
-    featuredCategoriesHint: "حدّد ما يظهر، بترتيب الأقسام. إن لم تحدّد شيئًا تظهر كلها.",
+    featuredCategoriesHint:
+      "حدّد ما يظهر، بترتيب الأقسام. إن لم تحدّد شيئًا تظهر كلها.",
     featuredProducts: "وصل حديثًا",
     featuredProductsHint: "حتى 12 بهذا الترتيب. إن تُركت فارغة: أحدث المنتجات.",
     banner: "البانر الترويجي",
@@ -1747,7 +1829,8 @@ const ar: Dictionary = {
     titleAr: "العنوان · العربية",
     bodyEn: "النص · الإنجليزية",
     bodyAr: "النص · العربية",
-    formatHint: "التنسيق: ابدأ السطر بـ ## لعنوان، وبـ - لنقطة. اترك سطرًا فارغًا بين الفقرات.",
+    formatHint:
+      "التنسيق: ابدأ السطر بـ ## لعنوان، وبـ - لنقطة. اترك سطرًا فارغًا بين الفقرات.",
     save: "نشر الصفحة",
     saved: "تم نشر الصفحة",
     reset: "استعادة النص الافتراضي",
@@ -1761,10 +1844,14 @@ const ar: Dictionary = {
     eyebrow: "تابي وتمارا",
     title: "مزوّدو",
     titleEm: "الدفع",
-    intro: "تُحفظ المفاتيح على الخادم فقط ولا تُعرض كاملة مرة أخرى. لاستبدال مفتاح اكتب القيمة الجديدة، واترك الحقل فارغًا للإبقاء عليه.",
-    securityNote: "من يستطيع تغيير هذه المفاتيح يحدّد أين تذهب أموال المتسوقين. الحفظ يتطلب تسجيل دخول خلال آخر 10 دقائق، وكل تغيير يُسجَّل في سجل التدقيق.",
-    simulatorNote: "بدون مفاتيح تستخدم بيئة التطوير محاكي الدفع المدمج. في الإنتاج لا يمكن اختيار مزوّد بلا مفاتيح عند الدفع.",
-    getKeys: "تجدها في لوحة تاجر تابي (المطوّرون) وبوابة شركاء تمارا (التكامل).",
+    intro:
+      "تُحفظ المفاتيح على الخادم فقط ولا تُعرض كاملة مرة أخرى. لاستبدال مفتاح اكتب القيمة الجديدة، واترك الحقل فارغًا للإبقاء عليه.",
+    securityNote:
+      "من يستطيع تغيير هذه المفاتيح يحدّد أين تذهب أموال المتسوقين. الحفظ يتطلب تسجيل دخول خلال آخر 10 دقائق، وكل تغيير يُسجَّل في سجل التدقيق.",
+    simulatorNote:
+      "بدون مفاتيح تستخدم بيئة التطوير محاكي الدفع المدمج. في الإنتاج لا يمكن اختيار مزوّد بلا مفاتيح عند الدفع.",
+    getKeys:
+      "تجدها في لوحة تاجر تابي (المطوّرون) وبوابة شركاء تمارا (التكامل).",
     live: "مباشر",
     test: "وضع الاختبار",
     missing: "غير مُعدّ",
@@ -1794,8 +1881,10 @@ const ar: Dictionary = {
     webhookOk: "الويب هوك مسجّل",
     webhookMissing: "الويب هوك غير مسجّل بعد",
     webhookSecretHint: "يُنشأ تلقائيًا عند تسجيل الويب هوك.",
-    tamaraWebhookNote: "تتلقى تمارا هذا العنوان مع كل عملية دفع. الصق رمز الإشعارات من بوابة تمارا لتُقبل إشعاراتها.",
-    httpsNote: "الويب هوك يحتاج عنوان الموقع العام بصيغة https؛ العنوان المحلي لا يستقبله.",
+    tamaraWebhookNote:
+      "تتلقى تمارا هذا العنوان مع كل عملية دفع. الصق رمز الإشعارات من بوابة تمارا لتُقبل إشعاراتها.",
+    httpsNote:
+      "الويب هوك يحتاج عنوان الموقع العام بصيغة https؛ العنوان المحلي لا يستقبله.",
     signInAgain: "سجّل الدخول مجددًا",
   },
   payoutState: {
@@ -1894,12 +1983,30 @@ const ar: Dictionary = {
     title: "شروط التجّار",
     updated: "آخر تحديث: نوفمبر 2026",
     clauses: [
-      { h: "من يمكنه البيع", p: "يجب أن يكون المتجر مسجلًا نظاميًا في المملكة العربية السعودية وأن يقدّم رقم سجل تجاري ساريًا. يراجع ميمو كل طلب، وله رفض المتجر أو إيقافه." },
-      { h: "منتجاتك", p: "أنت مسؤول عن دقة بيانات المنتجات والأسعار (شاملة الضريبة) والمخزون والصور، وعن بيع ما يُسمح لك ببيعه فقط." },
-      { h: "المدفوعات والعمولة", p: "يدفع العملاء عبر حسابات ميمو لدى تابي وتمارا. يخصم ميمو عمولته، ورسوم المزوّد عند الاتفاق، من كل عملية بيع. تُطبّق النسب الظاهرة في لوحتك وقت الطلب." },
-      { h: "المستحقات", p: "تُحوَّل حصتك إلى الحساب البنكي المسجل في لوحتك بعد توصيل الطلب وانقضاء فترة الحجز." },
-      { h: "التوصيل والاسترداد والإرجاع", p: "تشحن الطلبات دون تأخير وتوفّر رقم التتبع متى توفر. عند استرداد طلب، تُلغى حصتك منه أو تُخصم من مستحقاتك التالية." },
-      { h: "الإيقاف", p: "لميمو إيقاف أي متجر يخالف هذه الشروط أو الأنظمة أو قواعد تابي وتمارا. تُدفع المستحقات عن الطلبات الصحيحة التي تم توصيلها." },
+      {
+        h: "من يمكنه البيع",
+        p: "يجب أن يكون المتجر مسجلًا نظاميًا في المملكة العربية السعودية وأن يقدّم رقم سجل تجاري ساريًا. يراجع ميمو كل طلب، وله رفض المتجر أو إيقافه.",
+      },
+      {
+        h: "منتجاتك",
+        p: "أنت مسؤول عن دقة بيانات المنتجات والأسعار (شاملة الضريبة) والمخزون والصور، وعن بيع ما يُسمح لك ببيعه فقط.",
+      },
+      {
+        h: "المدفوعات والعمولة",
+        p: "يدفع العملاء عبر حسابات ميمو لدى تابي وتمارا. يخصم ميمو عمولته، ورسوم المزوّد عند الاتفاق، من كل عملية بيع. تُطبّق النسب الظاهرة في لوحتك وقت الطلب.",
+      },
+      {
+        h: "المستحقات",
+        p: "تُحوَّل حصتك إلى الحساب البنكي المسجل في لوحتك بعد توصيل الطلب وانقضاء فترة الحجز.",
+      },
+      {
+        h: "التوصيل والاسترداد والإرجاع",
+        p: "تشحن الطلبات دون تأخير وتوفّر رقم التتبع متى توفر. عند استرداد طلب، تُلغى حصتك منه أو تُخصم من مستحقاتك التالية.",
+      },
+      {
+        h: "الإيقاف",
+        p: "لميمو إيقاف أي متجر يخالف هذه الشروط أو الأنظمة أو قواعد تابي وتمارا. تُدفع المستحقات عن الطلبات الصحيحة التي تم توصيلها.",
+      },
     ],
   },
 };
@@ -1908,5 +2015,7 @@ export const dictionaries: Record<Locale, Dictionary> = { en, ar };
 
 /** Fill {placeholders}: fmt("{n} pieces", { n: 3 }) → "3 pieces" */
 export function fmt(template: string, vars: Record<string, string | number>) {
-  return template.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? `{${k}}`));
+  return template.replace(/\{(\w+)\}/g, (_, k: string) =>
+    String(vars[k] ?? `{${k}}`),
+  );
 }
