@@ -112,6 +112,10 @@ export const storefrontInput = z.object({
     .array(z.object({ id: z.enum(HOME_SECTIONS), visible: z.boolean() }))
     .length(HOME_SECTIONS.length)
     .refine((s) => new Set(s.map((x) => x.id)).size === s.length, "Each section can appear once"),
+  contact: z.object({
+    email: z.union([z.email("Contact email is not valid"), z.literal("")]),
+    phone: z.string().trim().regex(/^(\+?\d[\d -]{6,18})?$/, "Contact phone must be digits, e.g. 0566347801"),
+  }),
 });
 
 export const categoryInput = z.object({

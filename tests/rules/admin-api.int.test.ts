@@ -212,6 +212,7 @@ describe("storefront", () => {
     featuredProductIds: [],
     banner: { enabled: true, image: "https://img.test/b.jpg", link: "/shop?category=home", title: "Sale", titleAr: "تخفيضات", subtitle: "", subtitleAr: "" },
     sections: ["banner", "categories", "featured", "how", "stores", "sell"].map((id) => ({ id, visible: true })),
+    contact: { email: "help@memo.test", phone: "0566347801" },
   };
 
   it("saves a valid storefront", async () => {
@@ -219,6 +220,13 @@ describe("storefront", () => {
     const saved = (await doc("settings/storefront").get()).data()!;
     expect(saved.hero.l1Ar).toBe("رمضان");
     expect(saved.sections[0]).toEqual({ id: "banner", visible: true });
+    expect(saved.contact).toEqual({ email: "help@memo.test", phone: "0566347801" });
+  });
+
+  it("validates the contact info (empty hides a line)", async () => {
+    expect((await storefront.PUT(req("admin", "PUT", { ...valid, contact: { email: "", phone: "" } }))).status).toBe(200);
+    expect((await storefront.PUT(req("admin", "PUT", { ...valid, contact: { email: "not-an-email", phone: "" } }))).status).toBe(400);
+    expect((await storefront.PUT(req("admin", "PUT", { ...valid, contact: { email: "", phone: "call me" } }))).status).toBe(400);
   });
 
   it("rejects unsafe links, banners without an image, and repeated sections", async () => {

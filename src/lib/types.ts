@@ -303,6 +303,8 @@ export interface StorefrontSettings {
   featuredProductIds: string[];
   banner: { enabled: boolean; image: string; link: string; title: string; titleAr: string; subtitle: string; subtitleAr: string };
   sections: { id: HomeSection; visible: boolean }[];
+  /** Platform support contact, shown in the footer and on legal pages; empty hides that line */
+  contact: { email: string; phone: string };
   updatedAt: number;
 }
 
@@ -313,6 +315,7 @@ export const DEFAULT_STOREFRONT: StorefrontSettings = {
   featuredProductIds: [],
   banner: { enabled: false, image: "", link: "", title: "", titleAr: "", subtitle: "", subtitleAr: "" },
   sections: HOME_SECTIONS.map((id) => ({ id, visible: id !== "banner" })),
+  contact: { email: "remo112r1@gmail.com", phone: "0566347801" },
   updatedAt: 0,
 };
 
@@ -326,6 +329,7 @@ export function withStorefrontDefaults(raw: Partial<StorefrontSettings> | undefi
     ...raw,
     hero: { ...d.hero, ...raw?.hero },
     banner: { ...d.banner, ...raw?.banner },
+    contact: { ...d.contact, ...raw?.contact },
     sections,
   };
 }

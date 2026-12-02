@@ -168,6 +168,15 @@ function Editor({ initial }: { initial: Draft }) {
               <ProductPicker products={products} value={sf.heroProductIds} onChange={(ids) => set("heroProductIds", ids)} max={3} />
             </div>
           </Panel>
+          <Panel title={t.contact}>
+            <div className="space-y-4 p-5">
+              <p className="text-[13px] text-muted">{t.contactHint}</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field label={t.contactEmail} type="email" dir="ltr" maxLength={120} value={sf.contact.email} onChange={(e) => set("contact", { ...sf.contact, email: e.target.value })} />
+                <Field label={t.contactPhone} type="tel" dir="ltr" maxLength={20} value={sf.contact.phone} onChange={(e) => set("contact", { ...sf.contact, phone: e.target.value })} />
+              </div>
+            </div>
+          </Panel>
           <Panel title={t.featuredProducts}>
             <div className="space-y-3 p-5">
               <p className="text-[13px] text-muted">{t.featuredProductsHint}</p>

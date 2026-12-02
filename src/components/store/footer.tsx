@@ -4,9 +4,10 @@ import Link from "next/link";
 import { LogoMark } from "@/components/brand/logo";
 import { LanguageSwitch } from "@/components/language-switch";
 import { useT } from "@/i18n/client";
-import { SUPPORT } from "@/lib/site";
+import { ContactLinks } from "@/components/store/contact-links";
+import type { StorefrontSettings } from "@/lib/types";
 
-export function StoreFooter() {
+export function StoreFooter({ contact }: { contact: StorefrontSettings["contact"] }) {
   const t = useT().footer;
   const columns = [
     { title: t.shop, links: [[t.allProducts, "/shop"], [t.categories, "/#categories"], [t.payIn4, "/#how"]] },
@@ -31,17 +32,7 @@ export function StoreFooter() {
               <span className="block">{t.line1}</span>
               <span className="block italic text-ember">{t.line2}</span>
             </p>
-            <div className="mt-10 text-sm">
-              <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-paper/40">{t.contact}</p>
-              <ul className="space-y-2.5">
-                <li>
-                  <a dir="ltr" href={`mailto:${SUPPORT.email}`} className="text-paper/70 transition hover:text-paper">{SUPPORT.email}</a>
-                </li>
-                <li>
-                  <a dir="ltr" href={`tel:${SUPPORT.phoneIntl}`} className="text-paper/70 transition hover:text-paper">{SUPPORT.phone}</a>
-                </li>
-              </ul>
-            </div>
+            <ContactLinks contact={contact} title={t.contact} className="mt-10 text-sm text-paper/70" linkClassName="transition hover:text-paper" />
           </div>
           <div className="grid grid-cols-2 gap-8 text-sm md:col-span-6 md:grid-cols-4">
             {columns.map((c) => (

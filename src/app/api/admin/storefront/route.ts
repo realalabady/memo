@@ -17,6 +17,7 @@ export async function PUT(req: Request) {
     await audit(admin.uid, "admin.storefront.update", "settings/storefront", {
       sections: parsed.data.sections.filter((s) => s.visible).map((s) => s.id),
       banner: parsed.data.banner.enabled,
+      contact: parsed.data.contact,
     });
     return Response.json({ ok: true });
   } catch (err) {
