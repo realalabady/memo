@@ -30,6 +30,15 @@ export const merchantProfileInput = z.object({
 export const CR_NUMBER = /^7\d{9}$/;
 export const FREELANCE_NUMBER = /^FL-?\d{6,12}$/;
 
+export const bankInput = z.object({
+  accountHolder: z.string().trim().min(2).max(100),
+  bankName: z.string().trim().min(2).max(100),
+  iban: z
+    .string()
+    .transform((s) => s.replace(/\s+/g, "").toUpperCase())
+    .pipe(z.string().regex(/^SA\d{22}$/, "Enter a Saudi IBAN (SA + 22 digits)")),
+});
+
 export const merchantApplyInput = z.object({
   storeName: z.string().trim().min(2).max(60),
   tagline: z.string().trim().max(120).optional(),
@@ -43,21 +52,14 @@ export const merchantApplyInput = z.object({
   /** Freelance document (وثيقة العمل الحر): FL- then digits */
   freelanceNumber: z.string().trim().toUpperCase().default(""),
   vatNumber: z.string().trim().regex(/^(\d{15})?$/, "VAT number must be 15 digits").default(""),
+  /** Payout account — required to apply, so the admin can transfer Tabby/Tamara sales. */
+  bank: bankInput,
   acceptTerms: z.literal(true, "Please accept the merchant terms"),
 }).superRefine((d, ctx) => {
   if (d.businessType === "cr" && !CR_NUMBER.test(d.crNumber))
     ctx.addIssue({ code: "custom", path: ["crNumber"], message: "Commercial registration number must be 10 digits starting with 7" });
   if (d.businessType === "freelance" && !FREELANCE_NUMBER.test(d.freelanceNumber))
     ctx.addIssue({ code: "custom", path: ["freelanceNumber"], message: "Freelance document number must look like FL-123456789" });
-});
-
-export const bankInput = z.object({
-  accountHolder: z.string().trim().min(2).max(100),
-  bankName: z.string().trim().min(2).max(100),
-  iban: z
-    .string()
-    .transform((s) => s.replace(/\s+/g, "").toUpperCase())
-    .pipe(z.string().regex(/^SA\d{22}$/, "Enter a Saudi IBAN (SA + 22 digits)")),
 });
 
 export const settingsInput = z.object({

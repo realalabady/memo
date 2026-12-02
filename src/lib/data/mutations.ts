@@ -94,7 +94,7 @@ export async function setFulfillment(merchantOrderId: string, status: Fulfillmen
 /** The slug is generated (and reserved) by the server; any slug passed here is ignored. */
 export async function applyAsMerchant(
   _uid: string,
-  data: { storeName: string; tagline?: string; bio?: string; city: string; phone: string; businessType: BusinessType; crNumber?: string; freelanceNumber?: string; vatNumber?: string; acceptTerms: boolean },
+  data: { storeName: string; tagline?: string; bio?: string; city: string; phone: string; businessType: BusinessType; crNumber?: string; freelanceNumber?: string; vatNumber?: string; bank: { accountHolder: string; bankName: string; iban: string }; acceptTerms: boolean },
 ) {
   await api("/api/merchant/apply", "POST", data);
 }

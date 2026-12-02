@@ -21,6 +21,7 @@ export default function SellPage() {
   const [checking, setChecking] = useState(false);
   const validation = useT().validation;
   const common = useT().common;
+  const bankT = useT().merchant;
   const [busy, setBusy] = useState(false);
   const [businessType, setBusinessType] = useState<BusinessType | null>(null);
   const form = useFormErrors();
@@ -48,6 +49,7 @@ export default function SellPage() {
         crNumber: get("crNumber"),
         freelanceNumber: get("freelanceNumber").toUpperCase(),
         vatNumber: get("vatNumber"),
+        bank: { accountHolder: get("accountHolder"), bankName: get("bankName"), iban: get("iban").replace(/\s+/g, "").toUpperCase() },
         acceptTerms: f.get("acceptTerms") === "on",
       });
       toast(t.sent);
@@ -194,6 +196,16 @@ export default function SellPage() {
                     <Field label={t.vatNumber} name="vatNumber" dir="ltr" inputMode="numeric" pattern="[0-9]{15}" maxLength={15} placeholder="3XXXXXXXXXXXXX3" title={t.vatHint} error={form.errors.vatNumber} />
                   </div>
                 )}
+
+                <fieldset className="space-y-4">
+                  <legend className="mb-1 text-[13px] font-medium text-ink/80">{bankT.payoutAccount}</legend>
+                  <p className="text-[13px] text-muted">{t.bankNote}</p>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label={bankT.accountHolder} name="accountHolder" required minLength={2} maxLength={100} error={form.errors.accountHolder} />
+                    <Field label={bankT.bank} name="bankName" required minLength={2} maxLength={100} placeholder="Al Rajhi Bank" error={form.errors.bankName} />
+                  </div>
+                  <Field label={bankT.iban} name="iban" dir="ltr" required pattern="\s*[Ss][Aa](\s*[0-9]){22}\s*" maxLength={34} placeholder="SA00 0000 0000 0000 0000 0000" title={bankT.ibanInvalid} autoCapitalize="characters" style={{ textTransform: "uppercase" }} error={form.errors.iban} />
+                </fieldset>
 
                 <TextArea label={t.about} name="bio" required maxLength={2000} defaultValue={merchant?.bio} error={form.errors.bio} />
                 <div>

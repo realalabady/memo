@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { merchantApplyInput } from "./schemas";
 
-const base = { storeName: "Test", city: "Khobar", phone: "0511567408", acceptTerms: true };
+const bank = { accountHolder: "Test Est.", bankName: "SNB", iban: "sa03 8000 0000 6080 1016 7519" };
+const base = { storeName: "Test", city: "Khobar", phone: "0511567408", bank, acceptTerms: true };
 
 describe("merchantApplyInput business type", () => {
   it("needs a 10-digit CR number starting with 7", () => {
@@ -24,5 +25,16 @@ describe("merchantApplyInput business type", () => {
   it("rejects sellers with neither a CR nor a freelance document", () => {
     expect(merchantApplyInput.safeParse({ ...base, businessType: "none" }).success).toBe(false);
     expect(merchantApplyInput.safeParse({ ...base, businessType: "freelance" }).success).toBe(false);
+  });
+});
+
+describe("merchantApplyInput payout account", () => {
+  const ok = { ...base, crNumber: "7012345678" };
+  it("requires a Saudi IBAN and normalises it", () => {
+    const parsed = merchantApplyInput.safeParse(ok);
+    expect(parsed.success && parsed.data.bank.iban).toBe("SA0380000000608010167519");
+    expect(merchantApplyInput.safeParse({ ...ok, bank: undefined }).success).toBe(false);
+    expect(merchantApplyInput.safeParse({ ...ok, bank: { ...bank, iban: "GB33BUKB20201555555555" } }).success).toBe(false);
+    expect(merchantApplyInput.safeParse({ ...ok, bank: { ...bank, accountHolder: "" } }).success).toBe(false);
   });
 });

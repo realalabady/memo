@@ -2,7 +2,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
 import { errorResponse, HttpError, requireUser } from "@/lib/server/auth";
 import { rateLimit } from "@/lib/server/rate-limit";
-import { slugify } from "@/lib/server/merchant";
+import { audit, slugify } from "@/lib/server/merchant";
 import { setRoleClaims } from "@/lib/server/roles";
 import { merchantApplyInput } from "@/lib/server/schemas";
 import { MERCHANT_TERMS_VERSION, type Merchant, type MerchantContact, type Role } from "@/lib/types";
@@ -11,6 +11,7 @@ import { MERCHANT_TERMS_VERSION, type Merchant, type MerchantContact, type Role 
  * Apply to sell (or re-apply after a rejection).
  * Public store doc: merchants/{uid} (pending, unique slug reserved in slugs/{slug}).
  * Contact + business registration details: merchants/{uid}/private/contact (owner + admin only).
+ * Payout bank account (required): merchants/{uid}/private/bank (owner + admin only).
  */
 export async function POST(req: Request) {
   try {
@@ -19,7 +20,7 @@ export async function POST(req: Request) {
     if (!user.decoded.email_verified) throw new HttpError(403, "Verify your email address before applying");
     const parsed = merchantApplyInput.safeParse(await req.json());
     if (!parsed.success) throw new HttpError(400, parsed.error.issues[0]?.message ?? "Please complete the form");
-    const { phone, businessType, crNumber, freelanceNumber, vatNumber, acceptTerms: _accepted, ...store } = parsed.data;
+    const { phone, businessType, crNumber, freelanceNumber, vatNumber, bank, acceptTerms: _accepted, ...store } = parsed.data;
     void _accepted;
 
     const db = adminDb();
@@ -37,11 +38,14 @@ export async function POST(req: Request) {
       updatedAt: now,
     };
     const terms = { termsAcceptedAt: now, termsVersion: MERCHANT_TERMS_VERSION };
+    const bankRef = merchantRef.collection("private").doc("bank");
+    let previousIbanLast4: string | null = null;
 
     const slug = await db.runTransaction(async (tx) => {
       const existing = await tx.get(merchantRef);
       const current = existing.exists ? (existing.data() as Merchant) : null;
       if (current && current.status !== "rejected") throw new HttpError(409, "You already have a store application");
+      previousIbanLast4 = ((await tx.get(bankRef)).data()?.iban as string | undefined)?.slice(-4) ?? null;
 
       if (current) {
         // Re-application: keep the reserved slug and original date, go back to review.
@@ -53,6 +57,7 @@ export async function POST(req: Request) {
           updatedAt: now,
         });
         tx.set(merchantRef.collection("private").doc("contact"), contact);
+        tx.set(bankRef, { ...bank, updatedAt: now });
         return current.slug;
       }
 
@@ -64,6 +69,7 @@ export async function POST(req: Request) {
         const merchant: Omit<Merchant, "id"> = { ...store, ...terms, slug: candidate, status: "pending", createdAt: now };
         tx.set(merchantRef, JSON.parse(JSON.stringify(merchant)));
         tx.set(merchantRef.collection("private").doc("contact"), contact);
+        tx.set(bankRef, { ...bank, updatedAt: now });
         tx.set(slugRef, { merchantId: user.uid });
         return candidate;
       }
@@ -72,6 +78,7 @@ export async function POST(req: Request) {
 
     const role = ((await db.collection("users").doc(user.uid).get()).data()?.role ?? "customer") as Role;
     await setRoleClaims(user.uid, { role, merchantStatus: "pending" });
+    await audit(user.uid, "merchant.bank.update", `merchants/${user.uid}`, { previousIbanLast4, ibanLast4: bank.iban.slice(-4) });
     return Response.json({ ok: true, slug });
   } catch (err) {
     return errorResponse(err);

@@ -14,6 +14,7 @@ vi.mock("@/lib/firebase/admin", async (importOriginal) => {
     verifyIdToken: async (token: string) => ({
       uid: token,
       email: `${token}@test.sa`,
+      email_verified: true,
       auth_time: Math.floor(Date.now() / 1000) - (token === "stale-admin" ? 3600 : 5),
     }),
     getUser: async (uid: string) => {
@@ -38,6 +39,7 @@ const merchantProduct = await import("@/app/api/merchant/products/[id]/route");
 const merchantProducts = await import("@/app/api/merchant/products/route");
 const payoutsRoute = await import("@/app/api/admin/payouts/route");
 const storefront = await import("@/app/api/admin/storefront/route");
+const apply = await import("@/app/api/merchant/apply/route");
 const pages = await import("@/app/api/admin/pages/[slug]/route");
 const users = await import("@/app/api/admin/users/[id]/route");
 const merchants = await import("@/app/api/admin/merchants/[id]/route");
@@ -201,6 +203,22 @@ describe("payout IBAN is required", () => {
     const res = await json(await payoutsRoute.POST(req("admin", "POST", { merchantId: "m1", merchantOrderIds: ["x"], reference: "TRX-1" })));
     expect(res.status).toBe(400);
     expect(res.body.error).toMatch(/IBAN/);
+  });
+});
+
+describe("store application", () => {
+  it("requires a payout IBAN and keeps it off the public store doc", async () => {
+    const uid = `applicant${Date.now()}`; // fresh uid: the apply rate limit is per user
+    const body = { storeName: "New Shop", city: "Riyadh", phone: "0551234567", businessType: "cr", crNumber: "7012345678", acceptTerms: true };
+    expect((await apply.POST(req(uid, "POST", body))).status).toBe(400);
+    expect((await doc(`merchants/${uid}`).get()).exists).toBe(false);
+
+    const bank = { accountHolder: "New Shop Est.", bankName: "SNB", iban: "sa03 8000 0000 6080 1016 7519" };
+    expect((await json(await apply.POST(req(uid, "POST", { ...body, bank })))).status).toBe(200);
+    expect((await doc(`merchants/${uid}/private/bank`).get()).data()).toMatchObject({ accountHolder: "New Shop Est.", iban: "SA0380000000608010167519" });
+    const store = (await doc(`merchants/${uid}`).get()).data()!;
+    expect(store.status).toBe("pending");
+    expect(JSON.stringify(store)).not.toContain("SA03");
   });
 });
 
