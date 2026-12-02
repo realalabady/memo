@@ -1,7 +1,7 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
 import { errorResponse, HttpError } from "@/lib/server/auth";
-import { deleteStoredImages, requireApprovedMerchant, revalidateCatalog } from "@/lib/server/merchant";
+import { deleteStoredImages, requireApprovedMerchant, requirePayoutBank, revalidateCatalog } from "@/lib/server/merchant";
 import { productInput } from "@/lib/server/schemas";
 import type { Product } from "@/lib/types";
 
@@ -27,6 +27,7 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/merchant/produ
 
     // A product hidden by an admin stays unpublished; the merchant's choice is restored when it is released.
     const held = before.hiddenByAdmin === true;
+    if (input.status === "active" && !held) await requirePayoutBank(user.uid);
     await ref.update({
       ...input,
       ...(held ? { status: "draft", statusBeforeHide: input.status } : {}),

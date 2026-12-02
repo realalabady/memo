@@ -153,12 +153,11 @@ export default function SellPage() {
 
                 <fieldset>
                   <legend className={cn("mb-2 text-[13px] font-medium", form.errors.businessType ? "text-ember" : "text-ink/80")}>{t.businessType}</legend>
-                  <div role="radiogroup" className="grid grid-cols-3 gap-2 rounded-2xl bg-ink/[0.03] p-1 ring-1 ring-ink/[0.06]">
+                  <div role="radiogroup" className="grid grid-cols-2 gap-2 rounded-2xl bg-ink/[0.03] p-1 ring-1 ring-ink/[0.06]">
                     {(
                       [
                         ["cr", t.businessCr],
                         ["freelance", t.businessFreelance],
-                        ["none", t.businessNone],
                       ] as const
                     ).map(([value, label]) => (
                       <button
@@ -194,9 +193,6 @@ export default function SellPage() {
                     <Field label={t.freelanceNumber} name="freelanceNumber" dir="ltr" required pattern="[Ff][Ll]-?[0-9]{6,12}" maxLength={15} placeholder="FL-XXXXXXXXX" title={t.freelanceHint} autoCapitalize="characters" style={{ textTransform: "uppercase" }} error={form.errors.freelanceNumber} />
                     <Field label={t.vatNumber} name="vatNumber" dir="ltr" inputMode="numeric" pattern="[0-9]{15}" maxLength={15} placeholder="3XXXXXXXXXXXXX3" title={t.vatHint} error={form.errors.vatNumber} />
                   </div>
-                )}
-                {businessType === "none" && (
-                  <p className="text-sm text-muted transition duration-300 ease-out-expo starting:opacity-0">{t.businessNoneNote}</p>
                 )}
 
                 <TextArea label={t.about} name="bio" required maxLength={2000} defaultValue={merchant?.bio} error={form.errors.bio} />

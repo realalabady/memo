@@ -36,7 +36,8 @@ export const merchantApplyInput = z.object({
   bio: z.string().trim().max(2000).optional(),
   city: z.string().trim().min(2).max(60),
   phone: z.string().trim().min(8).max(20),
-  businessType: z.enum(["cr", "freelance", "none"]).default("cr"),
+  /** A CR or freelance document is required to sell; "none" is legacy-only (older contact docs). */
+  businessType: z.enum(["cr", "freelance"]).default("cr"),
   /** Saudi commercial registration (unified number): 10 digits starting with 7 */
   crNumber: z.string().trim().default(""),
   /** Freelance document (وثيقة العمل الحر): FL- then digits */

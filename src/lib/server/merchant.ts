@@ -15,6 +15,12 @@ export async function requireApprovedMerchant(req: Request) {
   return { user, merchant };
 }
 
+/** A store sells only once it has a payout IBAN, so the admin can transfer its Tabby/Tamara sales. */
+export async function requirePayoutBank(merchantId: string) {
+  const bank = await adminDb().collection("merchants").doc(merchantId).collection("private").doc("bank").get();
+  if (!bank.data()?.iban) throw new HttpError(400, "Add your payout IBAN in Settings before publishing products");
+}
+
 /** Expire storefront caches immediately (route handlers can't use updateTag). */
 export function revalidateCatalog() {
   revalidateTag("catalog", { expire: 0 });

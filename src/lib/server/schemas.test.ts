@@ -21,7 +21,8 @@ describe("merchantApplyInput business type", () => {
     expect(merchantApplyInput.safeParse({ ...base, businessType: "freelance", freelanceNumber: "123456789" }).success).toBe(false);
   });
 
-  it("needs no number when the seller has neither", () => {
-    expect(merchantApplyInput.safeParse({ ...base, businessType: "none" }).success).toBe(true);
+  it("rejects sellers with neither a CR nor a freelance document", () => {
+    expect(merchantApplyInput.safeParse({ ...base, businessType: "none" }).success).toBe(false);
+    expect(merchantApplyInput.safeParse({ ...base, businessType: "freelance" }).success).toBe(false);
   });
 });

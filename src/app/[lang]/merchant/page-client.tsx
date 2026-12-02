@@ -9,7 +9,7 @@ import { localized } from "@/i18n/config";
 import { useFormat, useT } from "@/i18n/client";
 import { fmt } from "@/i18n/dictionaries";
 import { useMerchantScope } from "@/lib/auth/merchant-scope";
-import { useMerchantOrders, useMerchantProducts, usePayouts, useSettings } from "@/lib/data/hooks";
+import { useMerchantBank, useMerchantOrders, useMerchantProducts, usePayouts, useSettings } from "@/lib/data/hooks";
 import { payoutEligibility } from "@/lib/money";
 import type { OrderLine } from "@/lib/types";
 import { shortId } from "@/lib/utils";
@@ -23,6 +23,7 @@ export default function MerchantOverview() {
   const { data: payouts } = usePayouts(merchantId);
   const { data: products } = useMerchantProducts(merchantId);
   const { data: settings } = useSettings();
+  const { data: bank, loading: bankLoading } = useMerchantBank(merchantId);
   const paid = orders.filter((o) => o.paymentStatus === "captured");
   const owed = paid.filter((o) => o.payoutStatus !== "paid");
   const ready = owed.filter((o) => payoutEligibility(o, settings).eligible);
@@ -54,6 +55,12 @@ export default function MerchantOverview() {
         }
         actions={!readOnly && <ButtonLink href="/merchant/products/new">{t.addProduct}</ButtonLink>}
       />
+      {!readOnly && !bankLoading && !bank.iban && (
+        <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ember/10 p-4 text-sm ring-1 ring-ember/30">
+          <p>{t.bankMissing}</p>
+          <ButtonLink href="/merchant/settings">{t.addIban}</ButtonLink>
+        </div>
+      )}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard index={0} label={t.grossSales} value={sum(paid, (o) => o.subtotal)} hint={fmt(t.paidOrders, { n: paid.length })} />
         <StatCard index={1} label={t.earnings} value={sum(paid, (o) => o.payoutAmount)} hint={t.earningsHint} />

@@ -35,6 +35,8 @@ const category = await import("@/app/api/admin/categories/[id]/route");
 const reorder = await import("@/app/api/admin/categories/reorder/route");
 const moderation = await import("@/app/api/admin/products/[id]/route");
 const merchantProduct = await import("@/app/api/merchant/products/[id]/route");
+const merchantProducts = await import("@/app/api/merchant/products/route");
+const payoutsRoute = await import("@/app/api/admin/payouts/route");
 const storefront = await import("@/app/api/admin/storefront/route");
 const pages = await import("@/app/api/admin/pages/[slug]/route");
 const users = await import("@/app/api/admin/users/[id]/route");
@@ -176,6 +178,29 @@ describe("product moderation", () => {
     const logs = await adminDb().collection("auditLogs").where("action", "==", "admin.product.hide").get();
     expect(logs.size).toBe(1);
     expect(logs.docs[0].data()).toMatchObject({ actorUid: "admin", target: "products/p" });
+  });
+});
+
+describe("payout IBAN is required", () => {
+  const body = { title: "Lamp", price: 100, images: ["https://img.test/a.jpg"], categoryId: "home", stock: 3, status: "active" };
+
+  it("blocks publishing until the store saves an IBAN, but allows drafts", async () => {
+    const blocked = await json(await merchantProducts.POST(req("m1", "POST", body)));
+    expect(blocked.status).toBe(400);
+    expect(blocked.body.error).toMatch(/IBAN/);
+    const draft = await json(await merchantProducts.POST(req("m1", "POST", { ...body, status: "draft" })));
+    expect(draft.status).toBe(200);
+    expect((await merchantProduct.PATCH(req("m1", "PATCH", body), ctx({ id: draft.body.id }))).status).toBe(400);
+
+    await doc("merchants/m1/private/bank").set({ accountHolder: "Store", bankName: "SNB", iban: "SA0380000000608010167519" });
+    expect((await merchantProduct.PATCH(req("m1", "PATCH", body), ctx({ id: draft.body.id }))).status).toBe(200);
+    expect((await merchantProducts.POST(req("m1", "POST", body))).status).toBe(200);
+  });
+
+  it("refuses to record a payout to a store with no IBAN", async () => {
+    const res = await json(await payoutsRoute.POST(req("admin", "POST", { merchantId: "m1", merchantOrderIds: ["x"], reference: "TRX-1" })));
+    expect(res.status).toBe(400);
+    expect(res.body.error).toMatch(/IBAN/);
   });
 });
 

@@ -40,6 +40,8 @@ export async function POST(req: Request) {
     const payout = await db.runTransaction(async (tx) => {
       const merchantSnap = await tx.get(db.collection("merchants").doc(merchantId));
       if (!merchantSnap.exists) throw new HttpError(404, "Merchant not found");
+      const bank = await tx.get(merchantSnap.ref.collection("private").doc("bank"));
+      if (!bank.data()?.iban) throw new HttpError(400, "This store has no payout IBAN on file yet");
       const rows = await Promise.all(
         merchantOrderIds.map((id) => tx.get(db.collection("merchantOrders").doc(id))),
       );

@@ -1,6 +1,6 @@
 import { adminDb } from "@/lib/firebase/admin";
 import { errorResponse, HttpError } from "@/lib/server/auth";
-import { requireApprovedMerchant, revalidateCatalog } from "@/lib/server/merchant";
+import { requireApprovedMerchant, requirePayoutBank, revalidateCatalog } from "@/lib/server/merchant";
 import { productInput } from "@/lib/server/schemas";
 import type { Product } from "@/lib/types";
 
@@ -11,6 +11,7 @@ export async function POST(req: Request) {
     const parsed = productInput.safeParse(await req.json());
     if (!parsed.success) throw new HttpError(400, parsed.error.issues[0]?.message ?? "Invalid product");
     const input = parsed.data;
+    if (input.status === "active") await requirePayoutBank(user.uid);
 
     const db = adminDb();
     const category = await db.collection("categories").doc(input.categoryId).get();

@@ -26,14 +26,14 @@ export async function POST(req: Request) {
     const base = slugify(store.storeName) || "store";
     const merchantRef = db.collection("merchants").doc(user.uid);
     const now = Date.now();
-    // Only the number that matches the chosen business type is kept; "none" stores neither (nor VAT).
+    // Only the number that matches the chosen business type is kept.
     const contact: MerchantContact = {
       email: user.email,
       phone,
       businessType,
       ...(businessType === "cr" ? { crNumber } : {}),
       ...(businessType === "freelance" ? { freelanceNumber: `FL-${freelanceNumber.replace(/^FL-?/, "")}` } : {}),
-      ...(businessType !== "none" && vatNumber ? { vatNumber } : {}),
+      ...(vatNumber ? { vatNumber } : {}),
       updatedAt: now,
     };
     const terms = { termsAcceptedAt: now, termsVersion: MERCHANT_TERMS_VERSION };
